@@ -4,6 +4,11 @@ ro.enable_boot_charger_mode=1
 # DRM
 drm.service.enabled=true
 
+# IMS
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+
 # Incremental FS
 ro.incremental.enable=1
 

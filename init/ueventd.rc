@@ -5,6 +5,10 @@ import /vendor/etc/ueventd.${ro.hardware}.rc
 /sys/class/sound/hwC*D*	reconfig		0220	root	audio
 /sys/class/sound/hwC*D*	user_pin_configs	0660	root	audio
 
+# Backlight
+/sys/class/backlight/*	bl_power	0664	system	system
+/sys/class/backlight/*	brightness	0664	system	system
+
 # DMA heaps
 /dev/dma_heap/system	0666	system	graphics
 

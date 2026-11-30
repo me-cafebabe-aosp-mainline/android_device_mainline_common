@@ -250,6 +250,13 @@
 |-------|-----------|-------------|
 | false | suspend_blocker | Disables suspend |
 
+## Radio
+
+### TARGET_RADIO_HAL
+| Value | Directory | Description |
+|-------|-----------|-------------|
+| mm-radio | radio-hal_mm-radio | Cellular telephony stack using ModemManager, dbus-daemon and mm-radio (Android Radio AIDL V3 HAL). |
+
 ## Recovery mode
 
 ### TARGET_ENABLE_RECOVERY_ETHERNET_DHCP

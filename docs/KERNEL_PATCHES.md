@@ -18,6 +18,8 @@ more.
 
 ## Patch table (recent kernels)
 
+### From ACK
+
 Source: AOSP `kernel/common-patches`, branch `main-kernel`, directory
 `android-mainline`.
 
@@ -32,6 +34,12 @@ After applying the shim patches, edit `mm/Kconfig`: in
 
 URLs:
 `https://android.googlesource.com/kernel/common-patches/+/refs/heads/main-kernel/android-mainline/<patch-name>.patch`
+
+### Miscellaneous
+
+| Patch link | Fixes |
+|------------|-------|
+| https://github.com/samsungexynos850/linux/commit/46346f1361796b6607680a540961abfdc991be9f | Boot with v7.3+ kernels |
 
 ## `use_memfd.rc`
 

@@ -49,6 +49,12 @@ firmware_directories /vendor/firmware/ /odm/firmware/
 modalias_handling enabled
 ```
 
+`modalias_handling enabled` makes ueventd load kernel modules
+automatically: every uevent carrying a `MODALIAS` (cold boot included)
+modprobes the matching module from `/odm/lib/modules` and
+`/vendor/lib/modules`. Without it, modules load only where an init
+script calls `modprobe` explicitly.
+
 Common device entries (IIO, rfkill, dma-heap) are already in
 `device/mainline/common/init/ueventd.rc`.
 

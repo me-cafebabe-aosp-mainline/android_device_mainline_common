@@ -80,7 +80,7 @@ read docs -> edit -> format -> commit -> build and test (general skill)
 | Where | What |
 |-------|------|
 | You | `build/tools/check_sepolicy.py` on sepolicy changes (its unit tests are next to it) |
-| Reviewers | `REVIEW.md` seven checks; `vendor/mainline/docs/review.md` severity cheatsheet |
+| Reviewers | `REVIEW.md` seven checks; `vendor/mainline/docs/REVIEW.md` severity cheatsheet |
 
 Nothing builds a device image for you. A clean check is not a tested change.
 

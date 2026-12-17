@@ -16,13 +16,13 @@ keep working without LineageOS and without the `-ext` repositories.
 | How changes flow (branches, review, checks) | `docs/DEVELOPING.md` |
 | Write or change docs | `docs/AGENTS_FOR_BRINGUP.md`, section "Style of the docs" |
 | Change an optional module | `optional/README.md`, `optional/_template.mk` |
-| Commit | `hardware/mainline/common/docs/COMMIT_CONVENTIONS.md` |
-| Style, review, scope, workflow | `hardware/mainline/common/docs/` |
+| Commit | `git-commit-style` skill (+ root `AGENTS.md` of `hardware/mainline/common` for subject prefix) |
+| Style, review, scope, workflow | `code-style`, `implementing-generic-hals`, `general` skills; `hardware/mainline/common/docs/REVIEW.md`, `docs/FIXUPS.md` |
 
 ## Hard rules
 
 - No Android build, flashing or test without asking the human first
-  (`hardware/mainline/common/docs/WORKFLOW.md`).
+  (`general` skill, "Rules for AI Agents").
 - Do not search from the AOSP tree root. Use precise directories.
 - Do not make this tree depend on `device/mainline/common-ext`.
 - Do not hardcode per-device values here. A device belongs in its own
@@ -34,7 +34,7 @@ keep working without LineageOS and without the `-ext` repositories.
   `docs/BRINGUP_OVERVIEW.md`.
 - Makefile sections are commented (`# Name`) and sorted alphabetically.
   Section names are short noun phrases, see
-  `hardware/mainline/common/docs/CODE_STYLE.md` ("Section names").
+  `code-style` skill ("Section labels").
 - Every new source file starts with the SPDX header.
 
 ## Layout

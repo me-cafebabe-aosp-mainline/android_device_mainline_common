@@ -4,8 +4,8 @@
 and does not build, flash or test without asking. Usually the human
 builds, tests and reports back.
 
-Applies in addition to `hardware/mainline/common/docs/WORKFLOW.md`
-and `SCOPE.md`. Those win if they differ.
+Applies in addition to the `general` skill ("Rules for AI Agents"
+and "Scope of a change"). The skill wins if it differs.
 
 ## Rules for the agent
 
@@ -14,7 +14,7 @@ and `SCOPE.md`. Those win if they differ.
 | Read this guide and the nearest `AGENTS.md` first | Search from the AOSP tree root |
 | Look at reference trees and HALs in the manifests | Browse outside the AOSP tree |
 | Present a plan and wait for a "yes" | Create files before the plan is confirmed |
-| Ask for logs when something fails | Build, flash, or run tests without asking (`WORKFLOW.md`) |
+| Ask for logs when something fails | Build, flash, or run tests without asking (`general` skill) |
 | Mark unknown facts `TODO(maintainer)` | Invent hardware values |
 | Read values from DT, sysfs, props or config files | Hardcode per-device values that can be detected |
 

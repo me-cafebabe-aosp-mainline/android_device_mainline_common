@@ -69,7 +69,7 @@ What it does not do:
 
 Ask: "would the next device with this hardware need it?" If yes, it
 does not belong in your device tree (see
-`hardware/mainline/common/docs/SCOPE.md`).
+`general` skill, "Scope of a change").
 
 Add device policy with:
 

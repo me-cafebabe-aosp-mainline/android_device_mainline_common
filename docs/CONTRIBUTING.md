@@ -1,7 +1,8 @@
 # Contributing
 
 **TL;DR:** Small commits, one stage or one topic each. Standards live
-in `hardware/mainline/common/docs/`.
+in the AOSP agent skills (`code-style`, `git-commit-style`, `general`)
+and `hardware/mainline/common/docs/`.
 
 See also [DEVELOPING.md](DEVELOPING.md) for branches, review and checks.
 
@@ -9,11 +10,11 @@ See also [DEVELOPING.md](DEVELOPING.md) for branches, review and checks.
 
 | Doc | For |
 |-----|-----|
-| `hardware/mainline/common/docs/COMMIT_CONVENTIONS.md` | Subject, body, trailers |
-| `hardware/mainline/common/docs/CODE_STYLE.md` | SPDX headers, style |
+| `git-commit-style` skill | Subject, body, trailers |
+| `code-style` skill | SPDX headers, style |
 | `hardware/mainline/common/docs/REVIEW.md` | What reviewers check |
-| `hardware/mainline/common/docs/SCOPE.md` | Fix the category, not the sample |
-| `hardware/mainline/common/docs/WORKFLOW.md` | What AI agents may do |
+| `general` skill ("Scope of a change") | Fix the category, not the sample |
+| `general` skill ("Rules for AI Agents") | What AI agents may do |
 
 ## Commit subjects in device trees
 

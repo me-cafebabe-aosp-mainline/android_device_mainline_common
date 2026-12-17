@@ -57,7 +57,7 @@ before you backport.
 ## The change loop
 
 ```
-read docs -> edit -> format -> commit -> build and test (WORKFLOW.md)
+read docs -> edit -> format -> commit -> build and test (general skill)
                                            |
          merge <- approval <- review <- push / pull request
 ```
@@ -65,12 +65,12 @@ read docs -> edit -> format -> commit -> build and test (WORKFLOW.md)
 | Step | Do |
 |------|----|
 | Read | The repo's `AGENTS.md`, then the docs it points to |
-| Check scope | `hardware/mainline/common/docs/SCOPE.md`: fix the category, not the sample |
+| Check scope | `general` skill ("Scope of a change"): fix the category, not the sample |
 | Edit | Update README or AGENTS.md in the **same** commit when behavior changes |
 | Format | Run the formatter on touched files (`clang-format`, `rustfmt`) |
-| Commit | One logical change, subject and trailers per `COMMIT_CONVENTIONS.md` |
+| Commit | One logical change, subject and trailers per `git-commit-style` skill |
 | Self review | Go through `REVIEW.md` against your own diff |
-| Test | The human builds and runs it on hardware. Agents only after asking (`WORKFLOW.md`) |
+| Test | The human builds and runs it on hardware. Agents only after asking (`general` skill) |
 | Push | To your own branch or fork on GitHub: `git push <remote> <branch>` |
 | Review | Open a pull request. A maintainer reviews it against `REVIEW.md` |
 | Merge | When the review is clean and the change is tested |
@@ -104,7 +104,7 @@ you do not have, ask someone who does.
 
 | Change | Order |
 |--------|-------|
-| New HAL | Land the HAL in `hardware/mainline/common`, then the selection in `optional/` (`hardware/mainline/common/docs/WIRING_A_HAL.md`) |
+| New HAL | Land the HAL in `hardware/mainline/common`, then the selection in `optional/` (`implementing-generic-hals` skill, "Wiring into a mainline device tree") |
 | New SoC | The SoC vendor tree first, then the device |
 | New kernel fragment | `kernel/mainline/configs` first, then the device that uses it |
 

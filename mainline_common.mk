@@ -72,6 +72,15 @@ endif
 
 $(call soong_config_set_bool,mainline_common_init,enabled,true)
 
+# IMS
+ifneq ($(PRODUCT_IS_ATV),true)
+ifneq ($(PRODUCT_IS_AUTOMOTIVE),true)
+ifneq ($(TARGET_RADIO_HAL),)
+$(call inherit-product-if-exists, hardware/lineage/generic-ims/ims.mk)
+endif
+endif
+endif
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(MAINLINE_COMMON_PATH)/overlays/overlay

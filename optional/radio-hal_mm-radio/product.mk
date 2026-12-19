@@ -6,13 +6,17 @@
 ifeq ($(TARGET_RADIO_HAL),mm-radio)
 
 PRODUCT_PACKAGES += \
-    ModemManager \
-    android.hardware.mm-radio-service \
+    android.hardware.mm-radio-service
+
+PRODUCT_PACKAGES += \
     dbus-daemon \
-    dbus_system.conf \
+    dbus_system.conf
+
+PRODUCT_PACKAGES += \
     mm_udev_rules_candidate \
     mmcli \
-    modem_manager.rc
+    modem_manager.rc \
+    ModemManager
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.calling.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.calling.xml \

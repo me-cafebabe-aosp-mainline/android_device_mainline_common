@@ -1,0 +1,2 @@
+get_prop(cameraserver, vendor_gralloc_prop)
+get_prop(cameraserver, vendor_mesa_prop)

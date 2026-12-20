@@ -1,0 +1,2 @@
+get_prop(mediaserver, vendor_gralloc_prop)
+get_prop(mediaserver, vendor_mesa_prop)

@@ -1,5 +1,5 @@
 # Charger
-ro.enable_boot_charger_mode=1
+ro.enable_boot_charger_mode?=1
 
 # DRM
 drm.service.enabled=true

@@ -5,9 +5,6 @@
 
 USES_DEVICE_MAINLINE_COMMON := true
 
-# Include the fragments
-include $(MAINLINE_COMMON_PATH)/optional/*/board.mk
-
 # Boot parameters
 MAINLINE_COMMON_ANDROIDBOOT_PARAMS := \
     androidboot.init_fatal_reboot_target=recovery
@@ -28,6 +25,10 @@ MAINLINE_COMMON_KERNEL_PARAMS += \
     audit=0 \
     panic=-1
 endif
+
+# Include the fragments
+# After the boot parameters, which the fragments may append to.
+include $(MAINLINE_COMMON_PATH)/optional/*/board.mk
 
 ifneq ($(MAINLINE_COMMON_DISABLE_COMMON_BOARD_DEFS),true)
 

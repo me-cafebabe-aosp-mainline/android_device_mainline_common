@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Prefer the mmd approach on https://github.com/LineageOS/android_device_amazon_sunstone/commit/f8dc6d9d621a0115502ab7d0c967a0f81c4b94cd.patch over using this file.
+
 # ZRAM
 on early-init
     exec u:r:modprobe:s0 -- /system/bin/modprobe -d /system/lib/modules zram.ko

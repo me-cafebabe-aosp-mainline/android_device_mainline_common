@@ -93,12 +93,15 @@ Put the wanted ones back in `fixups.config`, each with a short comment.
 | `RECOVERY_KERNEL_MODULES` | Modules copied to recovery |
 | `TARGET_AUTO_COLLECT_KERNEL_MODULE_DEPS` | Pull dependencies automatically |
 
+Also see `kernel.mk` for full list of these variables.
+
 Typical files in `modprobe/`:
 
 | File | Content |
 |------|---------|
-| `modules.load.basic` | Needed early: storage, **serial console**, display and input, and the hardware they depend on (clocks, power, buses) |
+| `modules.load.basic` | Needed early: storage, **serial console**, basic display, input, usb, and the hardware they depend on (clocks, power, buses) |
 | `modules.load.normal` | Everything loaded after `post-fs` |
+| `modules.load.<subsystem>` | Per subsystem module load list |
 | `modules.blocklist` | Modules to never load |
 
 `modules.load.basic` must contain the serial console modules, and the

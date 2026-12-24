@@ -46,6 +46,8 @@ BOARD_KERNEL_CMDLINE += $(MAINLINE_COMMON_ANDROIDBOOT_PARAMS)
 BOARD_KERNEL_CMDLINE += $(MAINLINE_COMMON_KERNEL_PARAMS)
 ```
 
+You can exclude specific boot parameters using this method: `$(filter-out param=%,$(PARAMS))`.
+
 | Parameter | Meaning |
 |-----------|---------|
 | `androidboot.boot_devices=<path>` | Device that holds the boot partitions. `any` accepts every device (bringup only) |

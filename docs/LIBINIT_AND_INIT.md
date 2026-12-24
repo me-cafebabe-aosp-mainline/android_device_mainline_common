@@ -63,6 +63,11 @@ list ([KERNEL.md](KERNEL.md#kernel-modules)). A driver loaded on
 `post-fs` misses the first pass; init retries whenever its main loop
 wakes, but anything reading the property early still sees it unset.
 
+Recovery and charger modes can wait instead: with the boot parameter
+`androidboot.wait_for_udc` (`ro.boot.wait_for_udc`), init polls
+`/sys/class/udc` every 100 ms in a thread and gives the UDC up to 10 s
+to appear before running the boot scripts. Normal boot never waits.
+
 ## `ueventd.<device>.rc`
 
 ```

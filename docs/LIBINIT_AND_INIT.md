@@ -42,6 +42,27 @@ on late-fs
 When the fstab is not named after `androidboot.hardware`, pass it:
 `mount_all /vendor/etc/fstab.<name> --early`.
 
+## Init program behaviors
+
+The commands inside `.rc` actions (`mount_all`, `modprobe`, `setprop`,
+`write`, ...) are init's builtin functions. Full list:
+`system/core/init/README.md`; implementation:
+`system/core/init/builtins.cpp`.
+
+Second-stage init also has behaviors of its own, running before any
+`.rc` script.
+
+### Setting `sys.usb.controller` property
+
+`SetUsbController()` in `system/core/init/init.cpp` sets
+`sys.usb.controller` to the first entry of `/sys/class/udc`.
+
+For this to work, the USB controller driver must be loaded before
+second-stage init runs: built into the kernel, or in the early module
+list ([KERNEL.md](KERNEL.md#kernel-modules)). A driver loaded on
+`post-fs` misses the first pass; init retries whenever its main loop
+wakes, but anything reading the property early still sees it unset.
+
 ## `ueventd.<device>.rc`
 
 ```
@@ -126,6 +147,7 @@ device. That breaks Project Treble rules and makes GSIs unbootable.
 | What | Where |
 |------|-------|
 | `.rc` syntax | `system/core/init/README.md` |
+| Builtin command implementation | `system/core/init/builtins.cpp` |
 | `ueventd.rc` syntax | `system/core/init/README.ueventd.md` |
 | Platform `.rc` files | `system/core/rootdir/` |
 | When to use `generic_init` | [BOOT_AND_PARTITIONS.md](BOOT_AND_PARTITIONS.md#4-first-stage-init-aosp-or-generic_init) |
@@ -135,3 +157,4 @@ device. That breaks Project Treble rules and makes GSIs unbootable.
 
 - [ ] Kernel modules load (`lsmod` or modprobe log)
 - [ ] `getprop ro.product.model` is sane
+- [ ] `getprop sys.usb.controller` is set

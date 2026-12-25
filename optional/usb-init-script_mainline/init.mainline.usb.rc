@@ -1,4 +1,15 @@
+on early-init
+    setprop vendor.usb.configfs_init 0
+
+on charger
+    trigger setup_usb_configfs
+
 on late-init
+    trigger setup_usb_configfs
+
+on setup_usb_configfs && property:vendor.usb.configfs_init=0
+    setprop vendor.usb.configfs_init 1
+
     mkdir /config/usb_gadget/g1
     mkdir /config/usb_gadget/g1/strings/0x409
     mkdir /config/usb_gadget/g1/configs/b.1

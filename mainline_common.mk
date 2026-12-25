@@ -73,13 +73,19 @@ endif
 $(call soong_config_set_bool,mainline_common_init,enabled,true)
 
 # IMS
-ifneq ($(PRODUCT_IS_ATV),true)
-ifneq ($(PRODUCT_IS_AUTOMOTIVE),true)
-ifneq ($(TARGET_RADIO_HAL),)
-$(call inherit-product-if-exists, hardware/lineage/generic-ims/ims.mk)
-endif
-endif
-endif
+ifeq ($(filter true,$(PRODUCT_IS_ATV) $(PRODUCT_IS_AUTOMOTIVE)),)
+TARGET_USES_IMS ?= $(if $(TARGET_RADIO_HAL),true)
+ifeq ($(wildcard hardware/lineage/generic-ims/Android.bp),)
+$(warning hardware/lineage/generic-ims does not exist)
+else # hardware/lineage/generic-ims/Android.bp
+ifeq ($(TARGET_USES_IMS),true)
+$(call inherit-product, hardware/lineage/generic-ims/ims.mk)
+else # !TARGET_USES_IMS
+PRODUCT_PACKAGES += CarrierSettings
+PRODUCT_SOONG_NAMESPACES += hardware/lineage/generic-ims
+endif # TARGET_USES_IMS
+endif # hardware/lineage/generic-ims/Android.bp
+endif # !PRODUCT_IS_ATV && !PRODUCT_IS_AUTOMOTIVE
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \

@@ -5,10 +5,17 @@
 
 USES_DEVICE_MAINLINE_COMMON := true
 
+# Initialize the variables
+MAINLINE_COMMON_ANDROIDBOOT_PARAMS :=
+MAINLINE_COMMON_KERNEL_PARAMS :=
+
+# Include the fragments
+include $(MAINLINE_COMMON_PATH)/optional/*/board.mk
+
 # Boot parameters
-MAINLINE_COMMON_ANDROIDBOOT_PARAMS := \
+MAINLINE_COMMON_ANDROIDBOOT_PARAMS += \
     androidboot.init_fatal_reboot_target=recovery
-MAINLINE_COMMON_KERNEL_PARAMS := \
+MAINLINE_COMMON_KERNEL_PARAMS += \
     binder.devices=binder,hwbinder,vndbinder \
     binder.impl=rust \
     firmware_class.path=/vendor/firmware/ \
@@ -25,10 +32,6 @@ MAINLINE_COMMON_KERNEL_PARAMS += \
     audit=0 \
     panic=-1
 endif
-
-# Include the fragments
-# After the boot parameters, which the fragments may append to.
-include $(MAINLINE_COMMON_PATH)/optional/*/board.mk
 
 ifneq ($(MAINLINE_COMMON_DISABLE_COMMON_BOARD_DEFS),true)
 

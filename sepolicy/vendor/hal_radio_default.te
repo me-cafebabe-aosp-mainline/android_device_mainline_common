@@ -1,0 +1,8 @@
+allow hal_radio_default self:capability { net_admin net_raw };
+allow hal_radio_default self:capability2 block_suspend;
+allow hal_radio_default self:netlink_route_socket create_socket_perms_no_ioctl;
+allow hal_radio_default self:udp_socket create_socket_perms;
+allow hal_radio_default sysfs_net:dir r_dir_perms;
+allow hal_radio_default sysfs_net:file r_file_perms;
+
+allowxperm hal_radio_default self:udp_socket ioctl { SIOCGIFFLAGS SIOCSIFFLAGS };

@@ -135,6 +135,8 @@ on late-init
     # Use USB Gadget HAL by default
     setprop sys.usb.configfs ${vendor.usb.configfs:-2}
 
+    restart --only-if-running adbd
+
 on property:sys.usb.config=none && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/os_desc/use 0
 

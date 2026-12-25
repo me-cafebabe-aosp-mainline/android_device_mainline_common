@@ -257,6 +257,11 @@
 |-------|-----------|-------------|
 | mm-radio | radio-hal_mm-radio | Cellular telephony stack using ModemManager, dbus-daemon and mm-radio (Android Radio AIDL V3 HAL). |
 
+### TARGET_USES_IMS
+| Value | Directory | Description |
+|-------|-----------|-------------|
+| false | ims_lineage | With `TARGET_RADIO_HAL` set, leave out IMS (VoLTE, Wi-Fi calling) and keep only CarrierSettings. For modems without LTE. |
+
 ## Recovery mode
 
 ### TARGET_ENABLE_RECOVERY_ETHERNET_DHCP

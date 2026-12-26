@@ -9,6 +9,9 @@ type vendor_sysfs_sound, fs_type, sysfs_type;
 
 type vendor_firmware_file, file_type, vendor_file_type;
 
+# DBus
+type vendor_dbus_data_file, file_type, data_file_type;
+
 # State of the mainline audio HAL, see its IControl.
 type mainline_audio_data_file, file_type, data_file_type;
 

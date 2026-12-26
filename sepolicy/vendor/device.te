@@ -1,3 +1,4 @@
 type cec_device, dev_type;
 type rfkill_device, dev_type;
 type sd_device, dev_type;
+type wwan_device, dev_type;

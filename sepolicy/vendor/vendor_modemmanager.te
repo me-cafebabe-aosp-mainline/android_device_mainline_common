@@ -1,0 +1,14 @@
+type vendor_modemmanager, domain;
+type vendor_modemmanager_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_modemmanager)
+
+# Connect to D-Bus system bus
+allow vendor_modemmanager vendor_dbus_daemon:unix_stream_socket connectto;
+allow vendor_modemmanager vendor_dbus_data_file:dir search;
+allow vendor_modemmanager vendor_dbus_data_file:sock_file write;
+
+# Modem WWAN, QRTR, netlink, and PCIe sysfs access
+allow vendor_modemmanager self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+allow vendor_modemmanager self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write };
+allow vendor_modemmanager wwan_device:chr_file rw_file_perms;

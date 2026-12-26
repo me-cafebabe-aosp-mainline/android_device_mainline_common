@@ -1,0 +1,8 @@
+type vendor_dbus_daemon, domain;
+type vendor_dbus_daemon_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_dbus_daemon)
+
+allow vendor_dbus_daemon self:unix_stream_socket create_stream_socket_perms;
+allow vendor_dbus_daemon vendor_dbus_data_file:dir rw_dir_perms;
+allow vendor_dbus_daemon vendor_dbus_data_file:sock_file create_file_perms;

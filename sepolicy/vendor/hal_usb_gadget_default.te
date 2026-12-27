@@ -3,3 +3,4 @@ get_prop(hal_usb_gadget_default, vendor_usb_prop)
 
 r_dir_file(hal_usb_gadget_default, functionfs)
 r_dir_file(hal_usb_gadget_default, sysfs_udc)
+r_dir_file(hal_usb_gadget_default, vendor_sysfs_usb)

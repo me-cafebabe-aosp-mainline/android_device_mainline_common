@@ -9,6 +9,14 @@ import /vendor/etc/init/hw/init.mainline.usb.rc
 on property:sys.boot_completed=1 && property:ro.boot.console=tty0
     stop console
 
+# Health
+on early-init
+    stop vendor.charger
+
+on charger
+    wait /dev/dri/card0
+    enable vendor.charger
+
 # Wi-Fi
 on early-boot
     mkdir /data/vendor/wifi 0770 wifi wifi

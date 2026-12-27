@@ -1,0 +1,8 @@
+# Connect to D-Bus system bus for ModemManager
+allow rild vendor_dbus_data_file:dir search;
+allow rild vendor_dbus_data_file:sock_file write;
+allow rild vendor_dbus_daemon:unix_stream_socket connectto;
+
+# Configure WWAN data interfaces (qmapmux0.x) via rtnetlink
+allow rild self:capability { net_admin };
+allow rild self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg nlmsg_read nlmsg_write };

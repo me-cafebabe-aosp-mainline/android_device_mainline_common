@@ -8,7 +8,11 @@ allow vendor_modemmanager vendor_dbus_daemon:unix_stream_socket connectto;
 allow vendor_modemmanager vendor_dbus_data_file:dir search;
 allow vendor_modemmanager vendor_dbus_data_file:sock_file write;
 
-# Modem WWAN, QRTR, netlink, and PCIe sysfs access
+# Modem WWAN, QRTR, netlink, and sysfs access
+allow vendor_modemmanager self:capability { net_admin };
 allow vendor_modemmanager self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
-allow vendor_modemmanager self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg_read nlmsg_write };
+allow vendor_modemmanager self:netlink_route_socket { create_socket_perms_no_ioctl nlmsg nlmsg_read nlmsg_write };
+allow vendor_modemmanager self:udp_socket { create ioctl };
 allow vendor_modemmanager wwan_device:chr_file rw_file_perms;
+r_dir_file(vendor_modemmanager, sysfs_net)
+r_dir_file(vendor_modemmanager, vendor_sysfs_wwan)

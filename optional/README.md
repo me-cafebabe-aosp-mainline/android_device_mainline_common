@@ -346,3 +346,8 @@
 | legacy | Installs to `/vendor/bin/hw` directory, and loads configuration files from `/vendor` base path. |
 | apex-aosp | Installs to `com.android.hardware.wpa_supplicant` APEX, and loads configuration files from the APEX. This APEX includes a default wpa_supplicant configuration file. |
 | apex-mainline_common | Similar to `apex-aosp`, however expects the target to specify to include its own configuration files (as soong prebuilt_etc modules) via soong config variable (namespace: `mainline_common_apex_wpa_supplicant`, variable: `include_prebuilts`, type: `string_list`). |
+
+### TARGET_WIFI_HAL
+| Value | Directory | Description |
+|-------|-----------|-------------|
+| mainline | wifi-hal_mainline | AOSP's Wi-Fi vendor service for drivers that only have cfg80211. Android needs a vendor service to use Wi-Fi again after a hotspot, and to run both together. The device also sets `WIFI_HAL_INTERFACE_COMBINATIONS`. See `hardware/mainline/common/interfaces/wifi/mainline/README.md`. |

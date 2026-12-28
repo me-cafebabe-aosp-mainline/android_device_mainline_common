@@ -1,1 +1,6 @@
 dontaudit hal_wifi_default self:capability sys_module;
+
+# The mainline HAL remembers the station's address while a hotspot runs on its
+# interface, and answers with the one published for the device
+allowxperm hal_wifi_default self:udp_socket ioctl SIOCGIFHWADDR;
+get_prop(hal_wifi_default, vendor_wifi_prop)

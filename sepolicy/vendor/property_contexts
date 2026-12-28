@@ -40,5 +40,6 @@ ro.vendor.iio.			u:object_r:vendor_sensors_iio_prop:s0
 ro.vendor.usb.			u:object_r:vendor_usb_prop:s0
 vendor.usb.			u:object_r:vendor_usb_prop:s0
 
-# VirtWifi
+# Wi-Fi
 ro.boot.wifi_mac_prefix		u:object_r:vendor_wifi_mac_prefix:s0 exact string
+vendor.wifi.			u:object_r:vendor_wifi_prop:s0

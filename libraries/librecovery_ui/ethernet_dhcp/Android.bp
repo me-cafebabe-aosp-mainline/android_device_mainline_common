@@ -25,8 +25,15 @@ cc_library {
         "recovery_ui.cpp",
     ],
 
+    // mainline_common.pristine_aosp is set by mainline_common.mk.
+    cflags: select(soong_config_variable("mainline_common", "pristine_aosp"), {
+        true: ["-DMAINLINE_COMMON_PRISTINE_AOSP"],
+        default: [],
+    }),
+
     shared_libs: [
         "libbase",
+        "liblog",
         "librecovery_ui",
     ],
 }

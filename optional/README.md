@@ -262,7 +262,7 @@
 ### TARGET_ENABLE_RECOVERY_ETHERNET_DHCP
 | Value | Directory | Description |
 |-------|-----------|-------------|
-| true | recovery-ethernet-dhcp | Configure IPv4 address on ethernet interface via DHCP in recovery mode. Defaults to `eth0` interface, can be changed via property `vendor.recovery.ethernet.dhcp.iface`. |
+| true | recovery-ethernet-dhcp | Configure IPv4 address on ethernet interface via DHCP in recovery mode. Defaults to `eth0` interface, can be changed via property `vendor.recovery.ethernet.dhcp.iface`. On pristine AOSP (`mainline_common` `pristine_aosp` Soong flag true), recovery also keeps the interface up and shows IPv4 addresses on the title. |
 
 ## Security
 

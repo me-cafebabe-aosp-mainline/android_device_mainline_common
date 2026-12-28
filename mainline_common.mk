@@ -18,6 +18,13 @@ PRODUCT_SOONG_NAMESPACES += \
     external/linux-firmware-mainline \
     hardware/mainline/common
 
+# Source tree variant
+ifeq ($(LINEAGE_BUILD),)
+$(call soong_config_set_bool,mainline_common,pristine_aosp,true)
+else
+$(call soong_config_set_bool,mainline_common,pristine_aosp,false)
+endif
+
 ifneq ($(MAINLINE_COMMON_DISABLE_COMMON_PRODUCT_DEFS),true)
 
 # Audio

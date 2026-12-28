@@ -18,12 +18,8 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-cc_library {
-    name: "librecovery_ui_ethernet_dhcp",
-
-    srcs: [
-        "recovery_ui.cpp",
-    ],
+cc_defaults {
+    name: "librecovery_ui_ethernet_dhcp_defaults",
 
     // mainline_common.pristine_aosp is set by mainline_common.mk.
     cflags: select(soong_config_variable("mainline_common", "pristine_aosp"), {
@@ -35,5 +31,32 @@ cc_library {
         "libbase",
         "liblog",
         "librecovery_ui",
+    ],
+}
+
+// Classes shared with librecovery_ui_pc. This module does not define make_device().
+cc_library_static {
+    name: "librecovery_ui_ethernet_dhcp_impl",
+
+    defaults: ["librecovery_ui_ethernet_dhcp_defaults"],
+
+    srcs: [
+        "ethernet_dhcp.cpp",
+    ],
+
+    export_include_dirs: ["include"],
+}
+
+cc_library {
+    name: "librecovery_ui_ethernet_dhcp",
+
+    defaults: ["librecovery_ui_ethernet_dhcp_defaults"],
+
+    srcs: [
+        "recovery_ui.cpp",
+    ],
+
+    whole_static_libs: [
+        "librecovery_ui_ethernet_dhcp_impl",
     ],
 }

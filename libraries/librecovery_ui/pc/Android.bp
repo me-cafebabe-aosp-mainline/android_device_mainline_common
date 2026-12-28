@@ -1,0 +1,32 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_library {
+    name: "librecovery_ui_pc",
+
+    srcs: [
+        "recovery_ui.cpp",
+    ],
+
+    // mainline_common.pristine_aosp is set by mainline_common.mk.
+    cflags: select(soong_config_variable("mainline_common", "pristine_aosp"), {
+        true: ["-DMAINLINE_COMMON_PRISTINE_AOSP"],
+        default: [],
+    }),
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "librecovery_ui",
+    ],
+
+    whole_static_libs: [
+        "librecovery_ui_ethernet_dhcp_impl",
+    ],
+}

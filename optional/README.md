@@ -259,15 +259,11 @@
 
 ## Recovery mode
 
-### TARGET_ENABLE_RECOVERY_ETHERNET_DHCP
+### TARGET_MAINLINE_COMMON_RECOVERY_UI_LIB
 | Value | Directory | Description |
 |-------|-----------|-------------|
-| true | recovery-ethernet-dhcp | Configure IPv4 address on ethernet interface via DHCP in recovery mode. Defaults to `eth0` interface, can be changed via property `vendor.recovery.ethernet.dhcp.iface`. On pristine AOSP (`mainline_common` `pristine_aosp` Soong flag true), recovery also keeps the interface up and shows IPv4 addresses on the title. |
-
-### TARGET_ENABLE_RECOVERY_UI_PC
-| Value | Directory | Description |
-|-------|-----------|-------------|
-| true | recovery-ui-pc | Use the PC recovery UI, which inherits the ethernet DHCP UI. DHCP packages still come from `TARGET_ENABLE_RECOVERY_ETHERNET_DHCP`. On pristine AOSP, menus also accept Home/End and Page Up/Down, and the log viewer accepts Page Up, Esc, and Meta. |
+| ethernet_dhcp | recovery-ethernet_dhcp | Configure IPv4 address on ethernet interface via DHCP in recovery mode. Defaults to `eth0` interface, can be changed via property `vendor.recovery.ethernet.dhcp.iface`. On pristine AOSP (`mainline_common` `pristine_aosp` Soong flag true), recovery also keeps the interface up and shows IPv4 addresses on the title. |
+| pc | recovery-ui-pc | Use the PC recovery UI, which inherits the ethernet DHCP UI and the same recovery DHCP packages. On pristine AOSP, menus also accept Home/End and Page Up/Down, and the log viewer accepts Page Up, Esc, and Meta. |
 
 ## Security
 

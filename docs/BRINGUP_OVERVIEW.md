@@ -1,7 +1,8 @@
 # Bringup overview
 
 **TL;DR:** Get to a shell first, then add features one at a time.
-Set `TARGET_INITIAL_BRINGUP := true` until stage 7.
+Set `TARGET_INITIAL_BRINGUP := true` at the start. Unset it as soon as
+the items that flag covers are settled.
 
 ## Before you start
 
@@ -27,7 +28,7 @@ parts that only work on GNU/Linux.
 | 5 | Display | Boot animation shows | [Optional modules](CHOOSING_OPTIONAL_MODULES.md) |
 | 6 | Hardware | Touch, audio, Wi-Fi, ... (one by one) | [Optional modules](CHOOSING_OPTIONAL_MODULES.md) |
 | 7 | SELinux enforcing | No denials in a normal session | [SEPolicy](SEPOLICY.md) |
-| 8 | Done | `TARGET_INITIAL_BRINGUP` removed, README written | [Template](DEVICE_README_TEMPLATE.md) |
+| 8 | Done | README written | [Template](DEVICE_README_TEMPLATE.md) |
 
 ## What `TARGET_INITIAL_BRINGUP` does
 
@@ -45,8 +46,30 @@ common board file (see
 | Graphics | `TARGET_GRAPHICS` defaults to `swiftshader`, composer to `drmfb-composer` |
 | Health | `TARGET_HEALTH_HAL` defaults to `cuttlefish` |
 | Power | `TARGET_SUPPORTS_SUSPEND` defaults to `false` |
+| minigbm-upstream | `platform` defaults to `all` when `TARGET_MINIGBM_PLATFORM` is unset |
 
 The build prints a warning while it is set. That is the reminder.
+
+## When to unset `TARGET_INITIAL_BRINGUP`
+
+The flag is a bundle of bringup defaults. Unset it as soon as those
+defaults are settled. Later stages such as hardware features and the
+README can still be open. Audio, Wi-Fi, camera and the other hardware
+items sit outside this flag.
+
+| Covered item | Settled when |
+|--------------|--------------|
+| `androidboot.boot_devices` | Set to the real device path |
+| SELinux | Enforcing, or you set `androidboot.selinux=permissive` yourself while collecting |
+| Graphics | `TARGET_GRAPHICS` and the composer set explicitly |
+| Health | `TARGET_HEALTH_HAL` set explicitly |
+| Suspend | `TARGET_SUPPORTS_SUSPEND` decided |
+| Debug helpers | Console-as-root, early adbd, fbkeyboard: drop them, or set the matching `TARGET_*` yourself |
+| Kernel cmdline | `audit=0` and `panic=-1` dropped, or added yourself if still needed |
+| minigbm-upstream | `TARGET_MINIGBM_PLATFORM` set, if that allocator is selected |
+
+A helper you still need after unsetting the flag is set on its own
+variable.
 
 ## Rules of thumb
 
@@ -54,17 +77,26 @@ The build prints a warning while it is set. That is the reminder.
 - Keep a log of the serial console for every boot.
 - Commit every working stage. Easy to go back.
 - Do not tune hardware before stage 4.
-- Remove `TARGET_INITIAL_BRINGUP` only when the table in each stage
-  is satisfied; then set the real values by hand.
+- Unset `TARGET_INITIAL_BRINGUP` as soon as the items it covers are
+  settled. Set the real values by hand at that point.
 - Option rules: default to **mainline** implementations, use the
   **generic** option for bringup, and the **mature** option to finish
   (see [Optional modules](CHOOSING_OPTIONAL_MODULES.md)).
 
-## Checklist to leave bringup
+## Checklist to unset the flag
 
 - [ ] `androidboot.boot_devices` set to the real device
-- [ ] SELinux is enforcing, no denials in normal use
-- [ ] Graphics HALs set explicitly: the mature option, not the bringup one
+- [ ] SELinux enforcing, or permissive set by hand while collecting
+- [ ] Graphics HALs set explicitly
 - [ ] Suspend decided (`TARGET_SUPPORTS_SUSPEND`)
 - [ ] Health HAL decided
+- [ ] Debug helpers dropped, or set on their own `TARGET_*` variables
+- [ ] `audit=0` and `panic=-1` dropped, or added yourself if still needed
+- [ ] `TARGET_MINIGBM_PLATFORM` set, if minigbm-upstream is selected
+- [ ] `TARGET_INITIAL_BRINGUP` unset
+
+## Checklist to leave bringup
+
+- [ ] SELinux is enforcing, no denials in normal use
+- [ ] Graphics HALs use the mature option
 - [ ] README written

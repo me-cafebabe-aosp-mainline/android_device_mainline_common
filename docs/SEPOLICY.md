@@ -13,7 +13,7 @@ boot permissive -> use the device -> collect avc -> fix policy -> repeat
 
 | Step | How |
 |------|-----|
-| Permissive | `androidboot.selinux=permissive` (set by `TARGET_INITIAL_BRINGUP`) |
+| Permissive | `androidboot.selinux=permissive` (set by `TARGET_INITIAL_BRINGUP`; after that flag is unset, set it yourself while collecting) |
 | Collect | [`selogger`](#collect-with-selogger), or `adb shell dmesg \| grep avc` and `adb logcat -b all \| grep avc` |
 | Cover | Boot, adb, display, audio, camera, USB, Wi-Fi, sleep and wake, recovery |
 | Enforce | Remove the permissive parameters, test again |

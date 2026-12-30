@@ -36,8 +36,9 @@ boot from a shell.
 The mainline USB init script picks the control from `vendor.usb.configfs`
 (default `2`, the HAL). For early adbd it must be `1`.
 
-Drop it with the rest of the bringup defaults when the device is done,
-unless you want it.
+Drop it when you unset `TARGET_INITIAL_BRINGUP`. If you still need
+early adbd, set `TARGET_ENABLE_EARLY_ADBD := true` yourself. See
+[when to unset the flag](BRINGUP_OVERVIEW.md#when-to-unset-target_initial_bringup).
 
 ## Stuck at X
 

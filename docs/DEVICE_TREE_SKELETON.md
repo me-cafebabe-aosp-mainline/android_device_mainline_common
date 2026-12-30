@@ -84,7 +84,9 @@ What follows from this:
 1. `DEVICE_PATH := ...`
 2. `$(call inherit-product, device/mainline/common/mainline_common.mk)`
 3. Your own settings, including overrides of `TARGET_*` options and
-   `TARGET_INITIAL_BRINGUP`
+   `TARGET_INITIAL_BRINGUP`. Unset that flag as soon as the items it
+   covers are settled; see
+   [Bringup overview](BRINGUP_OVERVIEW.md#when-to-unset-target_initial_bringup)
 
 A device can also `include device/mainline/common/optional/options.mk`
 itself, to get the option defaults earlier. See the top-level

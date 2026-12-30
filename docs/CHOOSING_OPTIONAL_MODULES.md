@@ -104,10 +104,11 @@ path, for devices that only have a framebuffer.
 | 7 SELinux | `TARGET_ENABLE_SELOGGER := true` | Collects denials and writes sepolicy; see [SEPOLICY.md](SEPOLICY.md#collect-with-selogger) |
 | 5 Display | Keep the bringup column above | Works without GPU drivers |
 | 5 Display, GPU works | `mesa` + `drm_hwcomposer` | Mature path |
+| Flag items settled | Mature column, set explicitly | Unset `TARGET_INITIAL_BRINGUP`; see [Bringup overview](BRINGUP_OVERVIEW.md#when-to-unset-target_initial_bringup) |
 | 6 Audio | `mainline` HAL | Configuration-less; set UCM profiles only to slim the image |
 | 6 Sensors | `mainline` | Reads IIO and input |
 | 6 Camera | `mainline` provider | Needs V4L2 or media controller nodes |
-| 8 Done | Mature column, set explicitly | `TARGET_INITIAL_BRINGUP` is gone |
+| 8 Done | README written | See [Device README template](DEVICE_README_TEMPLATE.md) |
 
 ## Read the HAL's own README
 

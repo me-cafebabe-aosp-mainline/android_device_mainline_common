@@ -93,7 +93,8 @@ If the device is in initial bringup stage, it's recommended to add this,
 before any inclusion of `mainline/common` begins:
 
 ```
-# Remove this as soon as initial bringup is complete.
+# Unset this as soon as the items it covers are settled.
+# See docs/BRINGUP_OVERVIEW.md.
 TARGET_INITIAL_BRINGUP := true
 ```
 

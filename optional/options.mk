@@ -143,6 +143,7 @@ endif
 
 # Wi-Fi
 TARGET_HOSTAPD_AND_WPA_SUPPLICANT_FORM ?= apex-aosp
+TARGET_WIFI_HAL ?= mainline
 
 ##### Inherits #####
 

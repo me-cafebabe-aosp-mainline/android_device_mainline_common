@@ -1,3 +1,7 @@
 allow mediacodec device:dir r_dir_perms;
 
 gpu_access(mediacodec)
+
+# Message queues that apps create for their input buffers. With the memfd_class
+# policy capability these are memfd_file. mediaswcodec has the same rule.
+allow mediacodec appdomain:memfd_file { getattr map read write };

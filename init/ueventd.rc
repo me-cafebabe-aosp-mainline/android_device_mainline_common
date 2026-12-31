@@ -21,6 +21,8 @@ import /vendor/etc/ueventd.${ro.hardware}.rc
 /dev/iio:device*	0660	system	system
 /sys/bus/iio/devices/iio:device*	*	0770	system	system
 /sys/bus/iio/devices/iio:device*	*/*	0660	system	system
+/sys/bus/iio/devices/trigger*		*	0770	system	system
+/sys/bus/iio/devices/trigger*		*/*	0660	system	system
 
 # ION
 /dev/ion	0664	system	system

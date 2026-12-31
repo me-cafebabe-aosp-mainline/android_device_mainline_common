@@ -11,5 +11,9 @@ genfscon sysfs /devices/virtual/dmi/id		u:object_r:vendor_sysfs_dmi_id:s0
 # Graphics
 genfscon sysfs /devices/platform/vkms		u:object_r:sysfs_gpu:s0
 
+# Thermal
+genfscon sysfs /class/thermal			u:object_r:sysfs_thermal:s0
+genfscon sysfs /devices/virtual/thermal		u:object_r:sysfs_thermal:s0
+
 # WWAN
 genfscon sysfs /class/wwan		u:object_r:vendor_sysfs_wwan:s0

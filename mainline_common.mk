@@ -5,6 +5,9 @@
 
 MAINLINE_COMMON_PATH := device/mainline/common
 
+# Inherit from `agents` repository
+$(call inherit-product, agents/product.mk)
+
 # Inherit from mainline/common-ext
 $(call inherit-product-if-exists, device/mainline/common-ext/mainline_common-ext.mk)
 

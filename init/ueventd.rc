@@ -46,6 +46,9 @@ parallel_restorecon_dir /sys/devices/virtual/block
 parallel_restorecon_dir /sys/kernel
 parallel_restorecon_dir /sys/module
 
+# Parallel ueventd main loop
+parallel_ueventd_main_loop enabled
+
 # Remote control
 /dev/lirc*	0660	system	system
 

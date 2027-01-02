@@ -60,3 +60,6 @@ parallel_ueventd_main_loop enabled
 /dev/ttyAMA*	0666	system	system
 /dev/ttyMSM*	0666	system	system
 /dev/ttyS*	0666	system	system
+
+# UFS BSG
+/dev/ufs-bsg*	0660	system	system

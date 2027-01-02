@@ -61,5 +61,8 @@
 /(vendor|system/vendor)/lib(64)?/libLLVM[0-9]+\.so						u:object_r:same_process_hal_file:s0
 /(vendor|system/vendor)/lib(64)?/libui\.so							u:object_r:same_process_hal_file:s0
 
+# UFS BSG
+/dev/ufs-bsg[0-9]+	u:object_r:ufs_bsg_device:s0
+
 # WWAN
 /dev/wwan[0-9]+.*	u:object_r:wwan_device:s0
